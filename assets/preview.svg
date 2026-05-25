@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Image generation skill workflow preview</title>
+  <desc id="desc">A black and white rough diagram showing the workflow from prompt to built-in generation, CLI fallback, transparency cleanup, and final asset delivery.</desc>
+  <rect width="1200" height="630" fill="#fffdf9"/>
+  <g stroke="#111" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 41h1132v548H34z"/>
+    <path d="M75 84h246v122H75z"/>
+    <path d="M394 84h264v122H394z"/>
+    <path d="M732 84h180v122H732z"/>
+    <path d="M961 84h170v122H961z"/>
+    <path d="M109 311h243v164H109z"/>
+    <path d="M462 311h279v164H462z"/>
+    <path d="M849 311h232v164H849z"/>
+    <path d="M322 145l72 0"/>
+    <path d="M659 145l73 0"/>
+    <path d="M913 145l48 0"/>
+    <path d="M198 207l0 84"/>
+    <path d="M551 207l0 84"/>
+    <path d="M1044 207l0 84"/>
+    <path d="M321 144c20 6 40 8 73 0"/>
+    <path d="M659 145c23 6 42 8 73 0"/>
+    <path d="M913 145c17 5 30 6 48 0"/>
+    <path d="M352 390l110 0"/>
+    <path d="M742 390l107 0"/>
+    <path d="M198 476l130 53"/>
+    <path d="M603 476l78 53"/>
+  </g>
+  <g fill="#111" font-family="Courier New, monospace">
+    <text x="81" y="73" font-size="18">START</text>
+    <text x="104" y="126" font-size="28">1. User asks</text>
+    <text x="103" y="160" font-size="18">new image or edit</text>
+    <text x="103" y="184" font-size="18">project asset or preview</text>
+
+    <text x="402" y="73" font-size="18">DEFAULT PATH</text>
+    <text x="427" y="126" font-size="28">2. Built-in tool</text>
+    <text x="423" y="160" font-size="18">use `image_gen` first</text>
+    <text x="423" y="184" font-size="18">shape prompt, save result</text>
+
+    <text x="739" y="73" font-size="18">DECISION</text>
+    <text x="754" y="126" font-size="25">3. Need CLI?</text>
+    <text x="754" y="160" font-size="16">only with explicit</text>
+    <text x="754" y="183" font-size="16">user opt-in</text>
+
+    <text x="970" y="73" font-size="18">FALLBACK</text>
+    <text x="977" y="126" font-size="25">4. CLI mode</text>
+    <text x="973" y="160" font-size="16">`gpt-image-2`</text>
+    <text x="973" y="183" font-size="16">or `gpt-image-1.5`</text>
+
+    <text x="116" y="298" font-size="18">TRANSPARENCY</text>
+    <text x="141" y="357" font-size="28">5. Chroma-key first</text>
+    <text x="141" y="392" font-size="18">flat background</text>
+    <text x="141" y="416" font-size="18">then alpha cleanup</text>
+
+    <text x="468" y="298" font-size="18">LOCAL HELPER</text>
+    <text x="490" y="357" font-size="28">6. Remove key color</text>
+    <text x="489" y="392" font-size="18">`remove_chroma_key.py`</text>
+    <text x="490" y="416" font-size="18">validate edges and alpha</text>
+
+    <text x="858" y="298" font-size="18">FINISH</text>
+    <text x="885" y="357" font-size="28">7. Final asset</text>
+    <text x="883" y="392" font-size="18">move into workspace</text>
+    <text x="883" y="416" font-size="18">report path + prompt</text>
+
+    <text x="89" y="564" font-size="24">The useful part is the decision logic, not just the image call.</text>
+  </g>
+</svg>
