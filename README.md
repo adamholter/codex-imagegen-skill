@@ -1,6 +1,6 @@
 # Generate Better Images With Codex
 
-`codex-imagegen-skill` is a cleaned public extraction of Adam Holter's working `imagegen` skill for Codex.
+`codex-imagegen-skill` is a cleaned public extraction of a working `imagegen` skill for Codex.
 
 It gives you a practical decision system for:
 
@@ -40,6 +40,12 @@ mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
 cp -R codex-imagegen-skill "${CODEX_HOME:-$HOME/.codex}/skills/imagegen"
 ```
 
+The installed helper paths in this repo assume the public install target:
+
+```bash
+${CODEX_HOME:-$HOME/.codex}/skills/imagegen
+```
+
 Then use the skill in Codex when you need to:
 
 - generate a new bitmap asset
@@ -59,8 +65,24 @@ Then use the skill in Codex when you need to:
 ## Notes
 
 - `OPENAI_API_KEY` is only required for the fallback CLI path.
+- `Pillow` is required for `scripts/remove_chroma_key.py`.
 - The built-in-first transparent workflow is one of the main reasons this skill is useful in practice.
 - `scripts/image_gen.py` is intentionally treated as stable; the skill tells agents not to patch it ad hoc.
+
+## Verified On 2026-06-11
+
+These local checks passed in the public repo:
+
+```bash
+python3 scripts/image_gen.py --help
+python3 scripts/remove_chroma_key.py --help
+python3 scripts/remove_chroma_key.py \
+  --input /tmp/codex-imagegen-smoke/input.png \
+  --out /tmp/codex-imagegen-smoke/output.png \
+  --auto-key border \
+  --soft-matte \
+  --despill
+```
 
 ## Security And Privacy
 
